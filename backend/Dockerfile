@@ -4,13 +4,14 @@ FROM python:3.13.15-slim
 WORKDIR /app
 COPY . .
 
-RUN pip install --no-cache-dir --upgrade pip
+ENV PIP_DEFAULT_TIMEOUT=120
 
 RUN pip install --no-cache-dir \
+    --retries 3 \
     torch \
     --index-url https://download.pytorch.org/whl/cpu
 
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir --retries 3 -r requirements.txt
 
 ENV HF_HOME=/app/huggingface
 

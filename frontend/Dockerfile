@@ -8,11 +8,10 @@ WORKDIR /app
 # Copy all files from the current directory to the container's /app directory
 COPY . .
 
-# Upgrade pip
-RUN pip install --no-cache-dir --upgrade pip
+ENV PIP_DEFAULT_TIMEOUT=120
 
 # Install Python dependencies listed in requirements.txt
-RUN pip install -r requirements.txt
+RUN pip install --no-cache-dir --retries 3 -r requirements.txt
 
 # Run the Streamlit application on port 8501
 # 0.0.0.0 makes the application accessible outside the container
